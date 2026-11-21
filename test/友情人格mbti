@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+        <title>测测你的友情 MBTI 人格</title>
+        <style>
+
+:root{--bg:#11121b;--ink:#f7f1e8;--muted:#aaa6b9;--line:rgba(255,255,255,.18);--coral:#ff765f;--lime:#d9ff79;--violet:#7866db;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#0c0d14;overflow:hidden}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.stage{height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 10%,#2c2349,#0c0d14 65%)}.phone{width:390px;height:min(844px,calc(100dvh - 48px));background:#050509;border:9px solid #050509;border-radius:42px;box-shadow:0 25px 80px #0009;position:relative;overflow:hidden}.phone-screen,#app{height:100%;width:100%;overflow:hidden;border-radius:32px}.phone-screen{position:relative}.phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#050509;border-radius:0 0 17px 17px;z-index:20}.phone-home{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:104px;height:4px;border-radius:6px;background:#fff9;z-index:20;pointer-events:none}.phone-status{display:none}#app{background:var(--bg);position:relative}.screen{display:none;height:100%;min-height:0;position:relative;overflow:hidden;padding:calc(34px + var(--safe-t)) 23px calc(26px + var(--safe-b))}.screen.active{display:flex;flex-direction:column}.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:800;text-transform:uppercase;color:var(--lime)}.btn{border:0;min-height:56px;border-radius:16px;width:100%;background:var(--lime);color:#181822;font-size:17px;font-weight:900;box-shadow:0 7px 0 #a3c34b;transition:transform .18s,box-shadow .18s}.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #a3c34b}.btn.secondary{background:#272633;color:#fff;box-shadow:none;border:1px solid var(--line)}.btn.secondary:active{transform:scale(.98)}
+#start{background:radial-gradient(circle at 80% 31%,#44345d 0,transparent 35%),radial-gradient(circle at 15% 80%,#3d2846 0,transparent 35%),#14131f;justify-content:space-between}.start-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}.start-top .stamp{border:1px solid #ffffff50;border-radius:99px;padding:7px 10px;color:#d9d2e2;font-size:10px;letter-spacing:.1em}.hero{position:relative;z-index:2;margin-top:auto;padding-bottom:18px}.hero h1{font-size:48px;line-height:1.06;letter-spacing:-.06em;margin:15px 0 18px;font-weight:1000}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{font-size:15px;line-height:1.65;color:#d6d2dc;margin:0;max-width:315px}.hero small{display:inline-block;margin-top:14px;border-left:2px solid var(--coral);padding-left:10px;color:#afa6bb;font-size:12px;line-height:1.5}.start-bottom{position:relative;z-index:2}.hint{text-align:center;color:#b5afbe;font-size:11px;margin:16px 0 0}.cover-collage{position:absolute;inset:70px -70px 245px;pointer-events:none;opacity:.95}.preview{position:absolute;width:170px;height:210px;border-radius:18px;background:#f6f0e8;color:#20212a;padding:15px;box-shadow:0 15px 30px #0008;border:1px solid #fff9;overflow:hidden}.preview .tiny{font-size:9px;letter-spacing:.14em;font-weight:900;color:#776a99}.preview strong{display:block;font-size:21px;line-height:1.15;margin-top:8px;letter-spacing:-.04em}.preview .face{display:block;position:absolute;right:8px;bottom:7px;font-size:77px;filter:saturate(.8)}.preview .num{position:absolute;left:14px;bottom:14px;font-size:11px;font-weight:900;color:#88799e}.preview.one{left:13%;top:3%;transform:rotate(-14deg)}.preview.two{right:3%;top:14%;transform:rotate(12deg);background:#d3f4bb}.preview.three{left:24%;top:45%;transform:rotate(4deg);background:#ffbb9f}.cover-grain{position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+#quiz{background:radial-gradient(circle at 50% 0%,#2b2548,#15141e 55%);gap:0}.quiz-top{display:flex;justify-content:space-between;align-items:center;flex:none}.back{border:0;background:transparent;color:#fff;font-size:24px;width:38px;height:38px;padding:0;text-align:left}.quiz-top .micro{color:#a9a2bb;font-size:11px;letter-spacing:.12em;font-weight:800}.progress-wrap{margin-top:22px;flex:none}.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:#cfc7de;font-weight:700;margin-bottom:9px}.progress-meta strong{color:var(--lime)}.bar{height:6px;border-radius:99px;background:#373445;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--lime));border-radius:99px;transition:width .35s}.q-scene{margin-top:20px;color:var(--coral);font-size:11px;font-weight:900;letter-spacing:.16em}.q-title{font-size:26px;line-height:1.32;letter-spacing:-.035em;font-weight:900;margin:8px 0 17px;min-height:67px}.q-card{display:flex;flex-direction:column;min-height:0;flex:1}.options{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:10px;padding:2px 2px 5px;scrollbar-width:none}.options::-webkit-scrollbar{display:none}.opt{width:100%;min-height:68px;background:#252330;border:1px solid #5b5669;border-radius:16px;color:#f6f0e8;text-align:left;padding:11px 13px;display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.43;font-weight:600;transition:background .15s,border .15s,transform .15s,box-shadow .15s}@media(hover:hover) and (pointer:fine){.opt:hover{background:#fffaf2;transform:translateY(-2px)}}.opt:active{transform:scale(.985)}.opt.selected{background:#d9ff79;color:#1d2120;border-color:#d9ff79;box-shadow:0 0 0 3px #d9ff7930}.opt .tag{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:#ffffff19;border:1px solid #ffffff24;font-size:12px;color:#d9ff79;font-weight:900}.opt.selected .tag{background:#202520;color:#d9ff79}.quiz-foot{margin-top:12px;color:#898396;font-size:11px;text-align:center;flex:none}.q-enter{animation:qenter .28s both}@keyframes qenter{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}
+#reveal{align-items:center;justify-content:center;background:radial-gradient(circle,#473057,#13121b 65%);text-align:center}.reveal-orb{width:180px;height:180px;border-radius:50%;background:conic-gradient(from 30deg,var(--lime),var(--coral),#9b80ff,var(--lime));filter:blur(1px);box-shadow:0 0 80px #ae7cf47a;animation:spin 1.4s linear infinite;margin:0 auto 40px}.reveal-orb:after{content:'?';display:grid;place-items:center;background:#171520;border-radius:50%;position:absolute;inset:18px;font-size:85px;font-weight:1000;color:#fff}@keyframes spin{to{transform:rotate(360deg)}}#reveal h2{font-size:28px;margin:0 0 10px}#reveal p{font-size:13px;color:#d0c7d4}
+#result{overflow-y:auto;scrollbar-width:none;padding-bottom:calc(35px + var(--safe-b))}#result::-webkit-scrollbar{display:none}.result-head{margin:8px 0 17px}.result-head h2{font-size:34px;line-height:1.1;letter-spacing:-.04em;margin:8px 0}.result-head .sub{font-size:12px;color:#c3b9cc}.result-poster{border-radius:18px}.result-card-img{display:block;width:100%;border-radius:13px;aspect-ratio:750/1080;object-fit:cover}.result-quote{font-size:17px;font-weight:800;line-height:1.55;margin:22px 3px 12px;color:#f7eacb}.result-analysis{background:#292635;border:1px solid #ffffff22;border-radius:18px;padding:15px 17px;color:#d7d0dd;font-size:13px;line-height:1.65}.result-analysis b{color:var(--lime)}.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:21px}.result-actions .btn{font-size:14px;min-height:50px}.share-tip{font-size:11px;color:#a9a3b5;text-align:center;line-height:1.5;margin-top:13px}.toast{position:absolute;left:20px;right:20px;bottom:55px;background:#f1efe8;color:#20202a;border-radius:12px;padding:12px;text-align:center;font-size:13px;font-weight:800;z-index:30;box-shadow:0 10px 25px #0006}
+@media(max-width:480px){.stage{padding:0;display:block}.phone{height:100dvh;width:100%;border:0;border-radius:0;box-shadow:none}.phone-screen,#app{border-radius:0}.phone-notch,.phone-home{display:none}.screen{padding-top:calc(20px + var(--safe-t))}#start{padding-top:calc(28px + var(--safe-t))}.cover-collage{inset:65px -70px 245px}}@media(max-height:710px){.screen{padding-bottom:18px}.hero h1{font-size:42px}.cover-collage{transform:scale(.84);transform-origin:top center}.q-title{font-size:22px;min-height:0}.progress-wrap{margin-top:14px}.q-scene{margin-top:13px}.opt{min-height:55px;padding:8px 11px;font-size:13px}.options{gap:7px}.quiz-foot{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Mini program WebView layout and the live word game footer */
+.stage{padding:0;display:flex;align-items:stretch;justify-content:center;background:#10101a}
+.phone{width:min(100%,480px);height:100dvh;max-height:none;border:0;border-radius:0;box-shadow:0 0 45px #0007;overflow:hidden}
+.phone-screen,#app{border-radius:0}
+.phone-notch,.phone-home{display:none}
+#quiz{padding-top:calc(18px + var(--safe-t));padding-bottom:calc(10px + var(--safe-b))}
+
+/* Xiaohongshu places the WebView below its native navigation bar. */
+html[data-mbti-host="xhs"] #quiz,
+html[data-mbti-host="xhs"] #result {
+  --safe-t: 0px;
+}
+.quiz-top{min-height:42px;display:grid;grid-template-columns:38px 1fr 38px;align-items:center}
+.quiz-nav-title{font-size:17px;font-weight:800;text-align:center;color:var(--ink)}
+.progress-wrap{margin-top:18px}
+.progress-meta{color:#d8d0e2;font-size:13px}
+.progress-meta strong{font-size:15px}
+.q-title{margin-top:28px}
+.footer-brand{height:28px;flex:none;display:flex;align-items:center;justify-content:center;gap:5px;color:#aaa3b3;font-size:13px;margin-top:12px}
+.footer-brand img{width:85px;height:19px;object-fit:contain;flex:none}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-height:710px){.q-title{margin-top:19px}.footer-brand{margin-top:6px}}
+@media(min-width:481px){.stage{align-items:center}.phone{height:min(100dvh,900px)}}
+
+/* Start page: transparent character cutouts */
+#start{background:#f0f0e2;padding:0;color:#111;isolation:isolate}
+.start-carousel{position:absolute;top:0;right:2%;bottom:0;width:34%;overflow:hidden;z-index:1;pointer-events:none}
+.figure-track{display:flex;flex-direction:column;gap:56px;width:100%;opacity:0;transition:opacity .3s;animation:figure-scroll 76s linear infinite;animation-play-state:paused;will-change:transform}.figure-track.ready{opacity:1;animation-play-state:running}
+.figure-window{height:142px;width:100%;position:relative;flex:none;overflow:hidden}
+.figure-window img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.16)}
+.figure-fish img,.figure-face img{filter:url(#cutoutAlpha)}
+.start-veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#f0f0e2 0%,#f0f0e2 33%,#f0f0e2d9 48%,transparent 72%)}
+.start-sticker{position:absolute;z-index:3;border:3px solid #181820;border-radius:50%;overflow:hidden;box-shadow:6px 7px 0 #181820;pointer-events:none}
+.start-sticker img{position:absolute;max-width:none;height:auto}
+.start-sticker-a{top:42px;left:27px;width:152px;height:152px;background:#d9d2ed;transform:rotate(-10deg)}
+.start-sticker-a img{width:250px;left:-49px;top:-30px}
+.start-sticker-b{top:221px;left:119px;width:132px;height:132px;background:#ffd1c9;transform:rotate(11deg)}
+.start-sticker-b img{width:210px;left:-33px;top:-37px}
+.start-title{position:absolute;left:26px;bottom:190px;z-index:3;margin:0;color:#0b0b0d;font-size:57px;line-height:.98;letter-spacing:-.065em;font-weight:1000;max-width:300px}
+.start-title span{display:block}
+.start-title .accent{color:#c23cb0;letter-spacing:-.035em}
+.start-cta{position:absolute;left:26px;bottom:92px;z-index:3;min-width:210px;height:68px;padding:0 25px;border:0;border-radius:0 38px 38px 0;background:#08090b;color:#fff;font-size:24px;font-weight:900;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:32px;box-shadow:none}
+.start-cta span{font-size:32px;font-weight:400;line-height:1;animation:start-arrow-nudge 1.15s ease-in-out infinite}
+@keyframes figure-scroll{to{transform:translateY(calc(-50% - 28px))}}
+@keyframes start-arrow-nudge{0%,100%{transform:translateX(-3px)}50%{transform:translateX(7px)}}
+@media(max-width:390px){.start-title{font-size:52px}.start-carousel{width:34%}.start-sticker-a{left:24px;top:40px;width:138px;height:138px}.start-sticker-b{left:108px;top:205px;width:124px;height:124px}}
+@media(max-height:700px){.start-title{bottom:153px;font-size:44px}.start-cta{bottom:60px}.start-sticker-a{top:24px;width:124px;height:124px}.start-sticker-b{left:101px;top:153px;width:108px;height:108px}.start-sticker-a img{width:225px;left:-44px;top:-26px}.start-sticker-b img{width:185px;left:-29px;top:-30px}}
+@media(prefers-reduced-motion:reduce){.figure-track,.start-cta span{animation:none}}
+
+#start .start-footer{position:absolute;left:0;right:0;bottom:22px;z-index:4;margin:0;color:#5e5864}
+#result .result-footer{flex:none;margin-top:0;padding:4px 0;background:#fef7ee}
+#result .result-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}
+#result .result-scroll::-webkit-scrollbar{display:none}
+
+.start-kicker{position:absolute;left:27px;bottom:455px;z-index:3;color:#302930;font-size:23px;font-weight:900;letter-spacing:-.03em}
+#result .share-primary{font-size:18px;min-height:58px}
+.asset-backdrop{position:absolute;inset:0;z-index:40;background:#0a0910c7;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(8px)}
+.asset-backdrop[hidden]{display:none}
+.asset-sheet{position:relative;width:100%;max-height:92%;padding:25px 20px calc(30px + var(--safe-b));border-radius:24px 24px 0 0;background:#f7f2e9;color:#201b25;display:flex;flex-direction:column;align-items:stretch;gap:14px;box-shadow:0 -14px 42px #0005}
+.asset-sheet h2{font-size:21px;margin:0 40px 0 0}
+.asset-close{position:absolute;right:17px;top:15px;border:0;background:transparent;color:#605a66;font-size:30px;width:38px;height:38px}
+.asset-scroll{min-height:0;overflow:auto;display:grid;place-items:center;background:#e8e4df;border-radius:16px;padding:12px}
+.asset-scroll img{display:block;max-width:100%;height:auto;box-shadow:0 8px 25px #0002}
+.asset-sheet p{font-size:12px;line-height:1.5;color:#6e6671;text-align:center;margin:0}
+.asset-sheet .btn{flex:none;min-height:51px}
+#assetDialog[data-mode="save"] #assetAction{background:#e25a2b;color:#fff;box-shadow:0 6px 0 #b8431c}
+#assetDialog[data-mode="save"] #assetAction:active{box-shadow:0 2px 0 #b8431c}
+@media(max-width:390px){.start-kicker{bottom:420px;font-size:20px}}
+@media(max-height:700px){.start-kicker{bottom:375px;font-size:19px}}
+
+/* Daylight brand treatment for the start and quiz screens. */
+#start{background:#fef7ee;color:#2a1d16}
+#start .start-veil{background:linear-gradient(90deg,#fef7ee 0%,#fef7ee 33%,#fef7eed9 48%,transparent 72%)}
+#start .start-title{bottom:178px;font-size:58px;font-weight:850;letter-spacing:-.01em;line-height:1.12}
+#start .start-title .accent{letter-spacing:0}
+#start .start-kicker{left:24px;top:329px;bottom:auto;z-index:4;display:block;width:max-content;max-width:calc(100% - 48px);padding:10px 18px;background:#fff;border:3px solid #181820;border-radius:22px;box-shadow:5px 6px 0 #181820;color:#e25a2b;font-size:36px;font-weight:1000;letter-spacing:.02em;line-height:1.25;white-space:nowrap}
+#start .start-kicker::after{content:"";position:absolute;left:30px;bottom:-13px;width:22px;height:22px;background:#fff;border-right:3px solid #181820;border-bottom:3px solid #181820;border-radius:0 0 4px 0;transform:rotate(45deg)}
+
+#quiz{background:#fef7ee;color:#2a1d16}
+#quiz .back,#quiz .quiz-nav-title{color:#2a1d16}
+#quiz .progress-meta{color:#6b5a4e}
+#quiz .progress-meta strong{color:#e25a2b}
+#quiz .bar{height:10px;box-sizing:content-box;background:#fff;border:1.5px solid #f0d9c4}
+#quiz .bar i{background:#e25a2b}
+#quiz .q-title{color:#2a1d16;font-size:28px;line-height:1.42;letter-spacing:-.01em}
+#quiz .options{gap:12px;padding:4px 3px 8px}
+#quiz .opt{min-height:76px;padding:14px 16px;gap:14px;border:2px solid #eddcc6;border-radius:18px;background:#fff;color:#2a1d16;font-size:18px;line-height:1.55;font-weight:600;box-shadow:none}
+@media(hover:hover) and (pointer:fine){#quiz .opt:hover{background:#fffaf2;border-color:#ffc373}}
+#quiz .opt.selected{background:#e25a2b;border-color:#e25a2b;color:#fff;box-shadow:none;transform:scale(.98)}
+#quiz .opt .tag{width:38px;height:38px;border:0;border-radius:11px;background:#f3e7b0;color:#b8431c;font-size:16px}
+#quiz .opt.selected .tag{background:#fff;color:#e25a2b}
+#quiz .footer-brand{color:#6b5a4e}
+#start button:focus-visible,#quiz button:focus-visible{outline-color:#e25a2b}
+@media(max-width:390px){#start .start-title{font-size:52px}}
+@media(max-width:360px){#start .start-title{font-size:48px}#start .start-kicker{font-size:30px;padding:10px 14px}#start .start-cta{min-width:188px}}
+@media(max-height:710px){#quiz .q-title{font-size:24px}#quiz .opt{min-height:62px;padding:10px 13px;font-size:16px}}
+@media(max-height:700px){#start .start-title{bottom:145px;font-size:44px}#start .start-kicker{top:236px;font-size:28px}}
+@media(max-width:350px) and (max-height:700px){#start .start-title{font-size:40px}}
+
+/* Keep the loading and result screens in the same daylight palette. */
+html,body,.stage,.phone,.phone-screen,#app{background:#fef7ee}
+.phone{box-shadow:none}
+#reveal{background:radial-gradient(circle,#ffc373 0%,#fef7ee 65%);color:#2a1d16}
+#reveal .reveal-orb{position:relative;filter:none;background:conic-gradient(from 30deg,#e25a2b,#ffc373,#a2cccb,#cecc67,#e25a2b);box-shadow:0 0 60px #e25a2b44;animation:orb-pulse 2.4s ease-in-out infinite}
+#reveal .reveal-orb:after{background:#fef7ee;color:#e25a2b}
+#reveal h2{color:#2a1d16}
+#reveal p{color:#6b5a4e}
+@keyframes orb-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#result{background:#fef7ee;color:#2a1d16;overflow:hidden;padding-left:10px;padding-right:10px;padding-bottom:calc(6px + var(--safe-b))}
+#result .result-poster{position:relative;isolation:auto;overflow:hidden;padding:0;border:1.5px solid #e25a2b;border-radius:18px;background:#fff;box-shadow:none;transform:none}
+#result .result-poster:before{content:none}
+#result .result-card-img{width:auto;height:auto;max-width:105%;max-height:var(--result-image-max-height,600px);margin:0 auto;border-radius:0;aspect-ratio:auto;object-fit:contain}
+#result .result-body{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
+#result .result-scroll{padding-bottom:82px}
+#result .result-actions{flex:none;margin:10px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#result .result-actions .btn{min-height:48px;font-size:14px}
+.result-retry{position:absolute;right:9px;bottom:61px;z-index:2;display:grid;justify-items:center;border:0;padding:0;background:transparent;color:#272521;font-size:12px;font-weight:700}
+.result-retry-icon{display:grid;place-items:center;width:49px;height:49px;border-radius:50%;background:#fff;box-shadow:0 3px 14px #35201824}
+.result-retry-icon svg{width:23px;height:23px}
+.result-retry-label{margin-top:-3px;padding:3px 7px;border-radius:999px;background:#fff;box-shadow:0 2px 10px #35201814}
+
+#result {
+  /* Orange sampled from the Table for Six footer icon. */
+  --result-brand-orange: #e25b2b;
+  --result-brand-shadow: #b54922;
+  --result-brand-highlight: #f3bdaa;
+}
+#result .result-actions .share-primary{background:var(--result-brand-orange);color:#fff;box-shadow:0 4px 0 var(--result-brand-shadow)}
+#result .result-actions .share-primary:active{box-shadow:0 2px 0 var(--result-brand-shadow)}
+#result .result-actions .btn.secondary{background:#fff;color:#2a1d16;border:2px solid #eddcc6;box-shadow:none}
+#result .share-tip,#result .result-footer{color:#6b5a4e}
+#result button:focus-visible{outline-color:#e25a2b}
+#app .toast{background:#2a1d16;color:#fff}
+@media(prefers-reduced-motion:reduce){#reveal .reveal-orb{animation:none}}
+
+/* Keep WeChat text autosizing from changing the fixed quiz geometry. */
+html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+button,input{-webkit-appearance:none;appearance:none}
+.start-title,.start-kicker{font-synthesis:none}
+/* Reserve non-overlapping rows even when the WebView includes native bars. */
+#start .start-sticker-a{top:4%;width:clamp(90px,17vh,138px);height:clamp(90px,17vh,138px)}
+#start .start-sticker-b{top:23%;width:clamp(80px,15vh,124px);height:clamp(80px,15vh,124px)}
+#start .start-kicker{top:43%;font-size:clamp(22px,4vh,30px);padding:8px 14px}
+#start .start-title{top:57%;bottom:auto;font-size:clamp(32px,5.4vh,48px);line-height:1.04}
+#start .start-title span{display:inline}#start .start-title span:first-child{display:block}
+#start .start-title .accent::before{content:' ';white-space:pre}
+#start .start-cta{bottom:9%;height:54px;font-size:22px}
+#start .start-footer{bottom:2%}
+#quiz .q-title{flex:none}#quiz .opt{flex-shrink:0}
+/* Keep the title in the left column, clear of the scrolling figures. */
+#start .start-title{top:56%;max-width:64%;font-size:clamp(24px,4.8vh,40px);line-height:1.06}
+#start .start-title span:nth-child(2){display:block}
+#start .start-title .accent::before{content:none}
+
+/* The native WebView already displays the test title. Keep only back navigation. */
+.quiz-top{display:flex;min-height:38px;justify-content:flex-start}
+#quiz .progress-wrap{margin-top:8px}
+
+/* Quiz progress: the brand replaces the old question label. */
+#quiz .progress-meta{align-items:center;min-height:30px;margin-bottom:9px}
+#quiz .quiz-brand{display:block;width:124px;height:28px;object-fit:contain;object-position:left center}
+#quiz .q-count{color:#6b5a4e;font-size:18px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+
+/* The result footer is deliberately larger than the quiz footer. */
+#result .result-footer{height:auto;min-height:38px;gap:7px;font-size:17px;line-height:1.2}
+#result .result-footer img{width:111px;height:25px}
+
+/* WeChat WebView cannot open the native share menu from H5. */
+.invite-backdrop{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:20px 18px calc(20px + var(--safe-b));background:#29241ecc;backdrop-filter:blur(5px)}
+.invite-backdrop[hidden]{display:none}
+.invite-card{position:relative;width:100%;max-width:430px;max-height:calc(100dvh - 40px - var(--safe-t) - var(--safe-b));overflow-y:auto;padding:26px 23px 25px;border:2px solid #e8ddce;border-radius:28px;background:#fef9f1;color:#211a16;box-shadow:0 9px 0 #d8d0c3,0 24px 60px #211a1644}
+.invite-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border:0;border-radius:50%;background:#f1ece3;color:#897e72;font-size:29px;line-height:1}
+.invite-card h2{margin:0;padding-right:48px;font-size:34px;font-weight:950;line-height:1.15;letter-spacing:-.04em}
+.invite-intro{margin:15px 0 24px;color:#877d70;font-size:14px;line-height:1.5}
+.invite-steps{padding:7px 14px;border:2px solid #e7dfd2;border-radius:21px;background:#fff}
+.invite-step{display:flex;align-items:center;gap:11px;min-height:93px}
+.invite-step+.invite-step{border-top:1px dashed #e7dfd2}
+.invite-number{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:10px;background:#fde9dd;color:#e25a2b;font-size:17px;font-weight:900}
+.invite-step>div{min-width:0;flex:1}
+.invite-step strong,.invite-step small{display:block}
+.invite-step strong{font-size:16px;line-height:1.3}
+.invite-step small{margin-top:6px;color:#8f8478;font-size:12px;line-height:1.35}
+.invite-step-art{display:grid;place-items:center;flex:none;color:#211a16}
+.invite-menu-art{width:70px;height:35px;border:2px solid #e7dfd2;border-radius:999px;font-size:17px;font-weight:900;white-space:nowrap}
+.invite-send-art{width:40px;height:40px;border-radius:13px;background:#f1ece3;font-size:23px}
+.invite-primary{margin-top:29px;min-height:59px;background:#e75a2b;color:#fff;box-shadow:0 6px 0 #b8431c}
+.invite-primary:active{box-shadow:0 2px 0 #b8431c}
+.invite-later{display:block;width:100%;min-height:48px;margin-top:17px;border:0;background:none;color:#91867c;font-size:16px;font-weight:700}
+.invite-card button:focus-visible{outline-color:#e25a2b}
+@media(max-width:360px){.invite-card{padding:22px 18px 20px}.invite-step-art{display:none}}
+@media(max-height:650px){.invite-card{padding-top:18px;padding-bottom:16px}.invite-card h2{font-size:29px}.invite-intro{margin:8px 0 12px}.invite-step{min-height:73px}.invite-primary{margin-top:15px}.invite-later{margin-top:8px}}
+
+#result .result-reading {
+  padding: 16px 18px 20px;
+  background: #fff;
+  color: #171717;
+}
+.result-reading p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.result-reading p:last-child { margin-bottom: 0; }
+.result-reading mark{padding:1px 3px;background:var(--result-brand-highlight);color:inherit;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.result-reading p.result-reading-note{margin:6px 0 0}
+.result-reading p + p,
+.result-reading .result-reading-note {
+  position: relative;
+  padding-inline-start: 1em;
+}
+.result-reading p + p::before,
+.result-reading .result-reading-note::before {
+  content: "*";
+  position: absolute;
+  inset-inline-start: 0;
+  top: .17em;
+  font-weight: 700;
+}
+
+.answer-sheet {
+  position: fixed;
+  inset: auto 0 var(--answer-sheet-inset, 0px);
+  width: min(100%, 480px);
+  max-width: none;
+  max-height: calc(100% - var(--answer-sheet-inset, 0px) - 24px);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 30px 30px 0 0;
+  background: #fffaf4;
+  color: #171717;
+}
+.answer-sheet::backdrop { background: #20191148; }
+.answer-sheet-inner { position: relative; padding: 13px 22px calc(20px + var(--safe-b)); }
+.answer-sheet-handle { width: 37px; height: 4px; margin: 0 auto 21px; border-radius: 8px; background: #ddd1c2; }
+.answer-sheet-close { position: absolute; right: 15px; top: 16px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #f2e9dc; color: #241c17; font-size: 23px; }
+.answer-sheet h2 { margin: 0 35px 34px 0; font-size: clamp(22px, 6.7vw, 29px); font-weight: 900; line-height: 1.16; outline: none; }
+.answer-sheet .btn { width: 100%; height: 50px; min-height: 50px; margin: 0 0 12px; border-radius: 15px; font-size: 16px; }
+.answer-sheet .answer-sheet-primary { background: #e25b2b; color: #fff; box-shadow: 0 4px 0 #b54922; }
+.answer-sheet .answer-sheet-secondary { background: #fff; color: #191613; border: 1.5px solid #eadac5; box-shadow: none; }
+.answer-sheet .btn:disabled { background: #ede2d1; color: #71665b; box-shadow: none; cursor: default; }
+.answer-sheet .answer-sheet-secondary:disabled { background: #fff; color: #8a8076; }
+.answer-sheet-illustration { display: block; width: 104px; height: 124px; object-fit: contain; margin: 0 auto 26px; }
+.login-preview-terms { display: flex; align-items: flex-start; gap: 9px; margin: 5px 0 0; color: #655a50; font-size: 12px; line-height: 1.5; }
+.login-preview-terms input { flex: none; width: 17px; height: 17px; margin: 0; -webkit-appearance: auto; appearance: auto; accent-color: #e25b2b; }
+.login-preview-link { color: #b84b23; }
+@media (max-height: 620px) {
+  .answer-sheet h2 { margin-bottom: 28px; }
+  .answer-sheet-illustration { width: 78px; height: 93px; margin-bottom: 20px; }
+}
+
+.nickname-card {
+  position: fixed;
+  inset: 0 0 var(--nickname-inset, 0px);
+  width: min(340px, calc(100% - 44px));
+  max-width: none;
+  height: fit-content;
+  margin: auto;
+  padding: 36px 24px 30px;
+  border: 0;
+  border-radius: 24px;
+  overflow: visible;
+  background: #f7f2e9;
+  color: #201b25;
+  text-align: center;
+  box-shadow: 0 22px 65px #0008;
+  animation: qenter .22s both;
+}
+.nickname-card::backdrop { background: #080710b8; backdrop-filter: blur(7px); }
+.nickname-card h2:focus { outline: none; }
+.nickname-toast:empty { display: none; }
+.nickname-close{position:absolute;right:13px;top:11px;border:0;background:transparent;color:#7f7583;font-size:28px;width:36px;height:36px;line-height:1}
+.nickname-card h2{font-size:23px;line-height:1.3;margin:0 0 29px;font-weight:900}
+.nickname-field{width:100%;height:54px;border:2px solid #e8ddd2;border-radius:14px;background:#fff;padding:0 15px;font:700 16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#211e28;text-align:center;outline:none}
+.nickname-field:focus{border-color:#e7673d;box-shadow:0 0 0 3px #e7673d22}
+.nickname-card .btn{background:#e7673d;color:white;box-shadow:0 5px 0 #ae4728;min-height:52px;margin-top:25px}
+.nickname-toast{position:absolute;left:50%;top:calc(100% + 15px);transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:9px;padding:11px 17px;border-radius:999px;background:#27232c;color:#fff;font-size:13px;font-weight:700;box-shadow:0 9px 24px #0005;animation:nickname-toast-in .2s ease-out both;z-index:31}
+.nickname-toast::before{content:'!';display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e7673d;font-size:11px;font-weight:900}
+@keyframes nickname-toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Keep the full upper bars and face visible inside the round start sticker. */
+#start .start-sticker-a img{width:142%;left:-21%;top:-10%}
+
+/* ===== 计分版新增 ===== */
+#result .result-retry{position:static;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;margin:8px 0 2px;padding:0}
+#result .result-retry-icon{width:36px;height:36px;background:#fff;border:1.5px solid #eddcc6;box-shadow:none}
+#result .result-retry-icon svg{width:18px;height:18px}
+#result .result-retry-label{margin-top:0;padding:0;background:transparent;box-shadow:none;font-size:13px;color:#6b5a4e}
+#result .result-scroll{padding-bottom:10px}
+#result .result-reading{padding:16px 18px 18px}
+#result .result-poster{background:#fef7ee}
+#result .result-reading{background:#fef7ee;padding-top:14px}
+
+/* 署名水印改为纯文字 sili */
+.footer-brand .brand-sili{font-size:.98em;font-weight:800;font-style:italic;letter-spacing:.03em;color:#e25a2b}
+#start .start-footer{justify-content:flex-start;padding-left:26px}
+/* 答题页顶部品牌也换成文字 sili */
+#quiz .quiz-brand-text{display:block;width:124px;height:28px;line-height:28px;font-size:23px;font-weight:800;font-style:italic;letter-spacing:.03em;color:#e25a2b}
+
+</style>
+    </head>
+    <body>
+        <div class="stage">
+            <div class="phone">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                    <main id="app">
+                        <section id="start" class="screen active" aria-label="测试首页">
+                            <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+                                <filter id="cutoutAlpha">
+                                    <feComponentTransfer>
+                                        <feFuncA type="discrete" tableValues="0 0 0 0 1"/>
+                                    </feComponentTransfer>
+                                </filter>
+                            </svg>
+                            <div class="start-carousel" aria-hidden="true">
+                                <div id="figureTrack" class="figure-track"></div>
+                            </div>
+                            <div class="start-veil" aria-hidden="true"></div>
+                            <div class="start-sticker start-sticker-a" aria-hidden="true">
+                                <img data-cutout="JAIL" alt="">
+                            </div>
+                            <div class="start-sticker start-sticker-b" aria-hidden="true">
+                                <img data-cutout="KING" alt="">
+                            </div>
+                            <div class="start-kicker">你画地为牢吗？</div>
+                            <h1 class="start-title">
+                                <span>测测你的</span>
+                                <span>友情</span>
+                                <span class="accent">MBTI</span>
+                                <span>人格</span>
+                            </h1>
+                            <button class="start-cta" id="btnStart" type="button">
+                                开始 <span aria-hidden="true">→</span>
+                            </button>
+                            <div class="footer-brand start-footer">
+                                <span>Designed by</span>
+                                <span class="brand-sili">sili</span>
+                            </div>
+                        </section>
+                        <section id="quiz" class="screen" aria-label="答题">
+                            <div class="quiz-top">
+                                <button id="btnBack" class="back" type="button" aria-label="上一题">←</button>
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="progress-meta">
+                                    <span class="quiz-brand-text" aria-label="sili1">By sili</span>
+                                    <span id="qCount" class="q-count">1/10</span>
+                                </div>
+                                <div class="bar" role="progressbar" aria-label="答题进度">
+                                    <i id="qBar"></i>
+                                </div>
+                            </div>
+                            <div class="q-card" id="qCard">
+                                <h2 class="q-title" id="qTitle"></h2>
+                                <div class="options" id="qOptions"></div>
+                            </div>
+                            <div class="footer-brand">
+                                <span>Designed by</span>
+                                <span class="brand-sili">sili</span>
+                            </div>
+                        </section>
+                        <dialog id="nicknameDialog" class="nickname-card" aria-labelledby="nicknameTitle">
+                            <button class="nickname-close" id="nicknameClose" type="button" aria-label="返回上一题">×</button>
+                            <h2 id="nicknameTitle" tabindex="-1" autofocus>输入你的昵称</h2>
+                            <form id="nicknameForm">
+                                <label class="visually-hidden" for="nicknameInput">昵称</label>
+                                <input id="nicknameInput" class="nickname-field" type="text" maxlength="12" autocomplete="nickname" placeholder="我的昵称">
+                                <button class="btn" id="nicknameSubmit" type="submit">查看测试结果</button>
+                                <p id="nicknameStatus" class="nickname-toast" role="status"></p>
+                            </form>
+                        </dialog>
+                        <section id="reveal" class="screen" aria-live="polite">
+                            <div class="reveal-orb"></div>
+                            <h2>友情人格生成中</h2>
+                            <p>正在计算你的四条轴...</p>
+                        </section>
+                        <section id="result" class="screen" aria-label="测试结果">
+                            <div class="result-body">
+                                <div id="resultScroll" class="result-scroll">
+                                    <div class="result-poster">
+                                        <img class="result-card-img" id="resultImg" alt="结果卡片">
+                                        <section class="result-reading" id="resultReading" aria-label="友情 MBTI 解读" hidden>
+                                            <div id="resultReadingCopy"></div>
+                                            <p class="result-reading-note" id="resultReadingEvidence" hidden></p>
+                                        </section>
+                                    </div>
+                                    <p class="share-tip">结果由本页计分生成，仅供娱乐，不代表节目官方测试。</p>
+                                </div>
+                                <button class="result-retry" id="btnRetry" type="button">
+                                    <span class="result-retry-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 4a8 8 0 1 0 8 8M12 1l3 3-3 3"/>
+                                        </svg>
+                                    </span>
+                                    <span class="result-retry-label">再测一次</span>
+                                </button>
+                            </div>
+                            <div class="result-actions">
+                                <button class="btn secondary" id="btnSave" type="button">保存测试结果</button>
+                                <button class="btn share-primary" id="btnShare" type="button">邀请好友来测</button>
+                            </div>
+                            <div class="footer-brand result-footer">
+                                <span>Designed by</span>
+                                <span class="brand-sili">sili</span>
+                            </div>
+                        </section>
+                        <div id="inviteDialog" class="invite-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+                            <div class="invite-card">
+                                <button id="inviteClose" class="invite-close" type="button" aria-label="关闭邀请提示">×</button>
+                                <h2 id="inviteTitle">邀请好友来测</h2>
+                                <p class="invite-intro">先关闭此提示，再按下面两步分享。</p>
+                                <div class="invite-steps">
+                                    <div class="invite-step">
+                                        <span class="invite-number">1</span>
+                                        <div>
+                                            <strong>点右上角「···」</strong>
+                                            <small>打开小程序菜单</small>
+                                        </div>
+                                        <span class="invite-step-art invite-menu-art" aria-hidden="true">···　◎</span>
+                                    </div>
+                                    <div class="invite-step">
+                                        <span class="invite-number">2</span>
+                                        <div>
+                                            <strong>选择「发送给朋友」</strong>
+                                            <small>发给好友，也可以发到群聊</small>
+                                        </div>
+                                        <span class="invite-step-art invite-send-art" aria-hidden="true">➤</span>
+                                    </div>
+                                </div>
+                                <button id="inviteConfirm" class="btn invite-primary" type="button">我知道了，去邀请 ↗</button>
+                                <button id="inviteLater" class="invite-later" type="button">先不邀请</button>
+                            </div>
+                        </div>
+                        <div id="assetDialog" class="asset-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="assetDialogTitle">
+                            <div class="asset-sheet">
+                                <button class="asset-close" id="assetClose" type="button" aria-label="关闭">×</button>
+                                <h2 id="assetDialogTitle"></h2>
+                                <div class="asset-scroll">
+                                    <img id="assetPreview" alt="">
+                                </div>
+                                <p id="assetTip"></p>
+                                <button id="assetAction" class="btn" type="button"></button>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+                <div class="phone-home" aria-hidden="true"></div>
+            </div>
+        </div>
+        <script>
+(function () {
+  'use strict';
+
+  /* ===== 素材 ===== */
+  const MEDIA = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/';
+  const CUTOUTS = {
+    JAIL: MEDIA + 'QNMqbsNCfoIAtFxC8tDcLm5bnYf',
+    BILL: MEDIA + 'REcZbPwsSoi7bxxWOlvcammPnob',
+    DUCK: MEDIA + 'QWvcbZLkYowHg6xrucFcH4e9nIe',
+    BBQ: MEDIA + 'IL2CbIXmFoTT60xudHZcFtjOnzg',
+    SAVE: MEDIA + 'FzxLbrNrSoSl2txdWk7c5cvwnaf',
+    FISH: MEDIA + 'PG79bHZJSoclyMxjtBocxAmln1f',
+    FACE: MEDIA + 'EkMmbbJ5goFa7BxTjRFcxyoMnLf',
+    KING: MEDIA + 'SdKZba26fos92vxdXKvcAMiSn0g',
+    LOOP: MEDIA + 'Rj0pbtcPfob1VoxodzpcHhLhnPg'
+  };
+
+  /* ===== 题库：每题四个选项，w = [EI, SN, TF, JP] 四轴投票（+ 取第一个字母，- 取第二个） ===== */
+  const QUESTIONS = [
+    {
+      q: '朋友出书请你帮忙写序，你会收钱吗？',
+      options: [
+        { t: '收三万，亲姐妹明算账', w: [0, 0, 1, 1] },
+        { t: '我是文盲，不会写', w: [-1, 0, -1, -1] },
+        { t: '不收钱，支持姐妹事业', w: [1, -1, -1, -1] },
+        { t: '收三万，删掉 TA 的转账记录', w: [0, 1, 1, -1] }
+      ]
+    },
+    {
+      q: '和朋友一起逛街，选择什么交通方式？',
+      options: [
+        { t: '扫共享单车，不扫咋走？', w: [1, 1, -1, -1] },
+        { t: '打车，我付', w: [1, 0, -1, 0] },
+        { t: '朋友开车接送', w: [-1, 0, -1, 1] },
+        { t: '提前 5 分钟说有事然后不去', w: [-1, -1, 0, -1] }
+      ]
+    },
+    {
+      q: '第一次见朋友的对象（很丑），你会怎么办？',
+      options: [
+        { t: '劝分', w: [1, 0, 1, 1] },
+        { t: '习以为常', w: [-1, 1, 1, -1] },
+        { t: '盘问清楚图 TA 什么', w: [1, -1, 1, 1] },
+        { t: '朋友开心就好', w: [0, 0, -1, -1] }
+      ]
+    },
+    {
+      q: '旅行时看到好看的东西，会给断联的朋友买吗？',
+      options: [
+        { t: '买下来攒着，等复合送给TA', w: [-1, -1, -1, 1] },
+        { t: '拿起来，又放下', w: [-1, -1, -1, -1] },
+        { t: '拍照发过去', w: [1, -1, -1, -1] },
+        { t: '根本不记得 TA 喜欢什么', w: [-1, -1, 1, 0] }
+      ]
+    },
+    {
+      q: '闺蜜朋友圈发“有些人不值得”，你会觉得在说你吗？',
+      options: [
+        { t: '一定是，立刻自查', w: [-1, -1, -1, 1] },
+        { t: '不是，她天天都这么发', w: [0, 1, 0, -1] },
+        { t: '不是，她没那么在意我', w: [-1, 1, 1, -1] },
+        { t: '发消息“我并不知道您到底怎么了”', w: [1, 1, 1, -1] }
+      ]
+    },
+    {
+      q: '最好的朋友突然把你删了，你的第一反应？',
+      options: [
+        { t: '又是 TA 对象逼的', w: [0, -1, -1, 0] },
+        { t: '反手拉黑', w: [1, 1, 1, 1] },
+        { t: '发短信问原因', w: [1, 1, 1, 1] },
+        { t: '在好友请求发送“？？？”', w: [1, -1, -1, -1] }
+      ]
+    },
+    {
+      q: '已经绝交了的闺蜜，打电话让你安排人去医院接她，你会？',
+      options: [
+        { t: '立刻打车过去', w: [1, 0, -1, 0] },
+        { t: '不去，告诉她“自己注意安全”', w: [-1, 0, 1, 1] },
+        { t: '已拉黑，电话打不进来', w: [-1, 1, 1, 1] },
+        { t: '打电话让共友去', w: [1, 1, 1, -1] }
+      ]
+    },
+    {
+      q: '会介绍朋友给其他朋友认识吗？',
+      options: [
+        { t: '会，我很骄傲', w: [1, 1, -1, -1] },
+        { t: '不会，怕 TA 们更合', w: [-1, 1, 1, 1] },
+        { t: '只介绍关系远的', w: [0, 0, 1, 1] },
+        { t: '介绍完就后悔', w: [1, -1, -1, 0] }
+      ]
+    },
+    {
+      q: '朋友把你当唯一，但你有超多朋友。你会？',
+      options: [
+        { t: '配合演', w: [0, -1, -1, 1] },
+        { t: '如实说', w: [1, 1, 1, -1] },
+        { t: '开始躲', w: [-1, 0, 1, -1] },
+        { t: '有点享受', w: [0, 0, -1, 1] }
+      ]
+    },
+    {
+      q: '友情中，你最怕？',
+      options: [
+        { t: '被朋友误解', w: [-1, -1, -1, 0] },
+        { t: '被朋友借钱', w: [0, 1, 1, 1] },
+        { t: '被朋友看上', w: [0, 0, 1, 1] },
+        { t: '不是 TA 最好的朋友', w: [-1, -1, -1, 1] }
+      ]
+    }
+  ];
+
+  /* ===== 四条轴：友情语境下的 E/I、S/N、T/F、J/P ===== */
+  const AXES = [
+    {
+      a: 'E', b: 'I', label: '行动方式', aLabel: '主动', bLabel: '克制',
+      high: '关系里你更常是先伸手的那个：主动约、主动问、主动把话讲开。',
+      low: '你很少先开口，但心里一直在给这段关系测温。',
+      mid: '你能主动也能收着，看对方给不给台阶——这样很少尴尬，也很少失控。'
+    },
+    {
+      a: 'S', b: 'N', label: '关注焦点', aLabel: '细节', bLabel: '意义',
+      high: '你记得的都是具体的：谁不吃辣、谁的生日、上次是谁先到的。',
+      low: '你更在意这段关系「意味着什么」，哪怕细节全忘光。',
+      mid: '细节和意义你都拿到一点，既能陪人办事，也能陪人谈心。'
+    },
+    {
+      a: 'T', b: 'F', label: '相处原则', aLabel: '边界', bLabel: '共情',
+      high: '你能把感情和账算清楚，该拒绝的时候不含糊。',
+      low: '你先照顾对方的感受，哪怕自己吃点亏。',
+      mid: '你在讲道理和讲感情之间来回切，最后通常选那个更不伤人的。'
+    },
+    {
+      a: 'J', b: 'P', label: '关系结构', aLabel: '秩序', bLabel: '随缘',
+      high: '你心里有清晰的朋友分层，谁在什么位置，你门儿清。',
+      low: '你不太管关系的形状：来的自然留下，走的也不强求。',
+      mid: '你有名单，但名单会改，谁最近对你热一点就往前挪。'
+    }
+  ];
+
+  /* ===== 16 型人格文案 ===== */
+  const TYPES = {
+    ESTJ: { name: '友情班长', tagline: '你把一群人安排得明明白白。', kw: ['靠谱', '有安排', '嘴直'], closing: '少一点「为你好」的安排，朋友会更愿意自己回来找你。' },
+    ESTP: { name: '损友头子', tagline: '有你在的局，从来没冷过场。', kw: ['会玩', '反应快', '不记仇'], closing: '松弛是稀缺品，但偶尔把「我记得」说出口，别人才知道你也在乎。' },
+    ESFJ: { name: '情绪管家', tagline: '你记得每个人的忌口和生日。', kw: ['记细节', '爱张罗', '共情'], closing: '你先照顾了所有人，下次记得让别人也照顾你一次。' },
+    ESFP: { name: '气氛组长', tagline: '你一出现，气氛自动升温。', kw: ['会热场', '当下感', '真诚'], closing: '你不必一直负责热闹，安静地在场就已经很好。' },
+    ENTJ: { name: '关系指挥官', tagline: '你连友情都有 KPI。', kw: ['目标感', '高效率', '护短'], closing: '关系不是项目，允许它有一点低效和废话。' },
+    ENTP: { name: '嘴炮军师', tagline: '你能把任何关系聊出三百个版本。', kw: ['脑洞', '敢说', '拆局'], closing: '你赢了很多辩论，但有时对方只需要一句「我懂」。' },
+    ENFJ: { name: '团宠黏合剂', tagline: '你天生是朋友圈的组织委员。', kw: ['会照顾人', '组织力', '共情'], closing: '你太会读懂别人，以至于很少被读懂——试着开口要点什么。' },
+    ENFP: { name: '野生暖流', tagline: '你对朋友永远有新鲜的好奇。', kw: ['热情', '好奇', '分享欲'], closing: '你的热情很贵，别谁都给满。' },
+    ISTJ: { name: '沉默靠山', tagline: '你从不说「我在」，但你需要时一定到。', kw: ['稳', '守信', '不解释'], closing: '你的可靠不必靠解释，偶尔一句「我在」还是值得说。' },
+    ISTP: { name: '沉默修理工', tagline: '你不擅长安慰，但很擅长解决。', kw: ['动手', '冷静', '不啰嗦'], closing: '有些人不需要方案，只需要你陪一会儿。' },
+    ISFJ: { name: '备用充电宝', tagline: '你把别人的小事当大事记着。', kw: ['记得', '体谅', '不添麻烦'], closing: '不添麻烦不等于不需要，试着麻烦别人一次。' },
+    ISFP: { name: '慢热纪念品', tagline: '你慢热，但一旦热了就很久。', kw: ['慢热', '念旧', '心软'], closing: '你不主动不代表不在乎，但别人看不见，偶尔说一声。' },
+    INTJ: { name: '独行裁判', tagline: '你的朋友圈很小，入口很窄。', kw: ['标准高', '独立', '看透'], closing: '你的门槛很高，但门口可以放一盏灯。' },
+    INTP: { name: '冷面观察员', tagline: '你在人群里观察，在独处里复盘。', kw: ['复盘', '理性', '毒舌'], closing: '想清楚了不发，等于没发生。' },
+    INFJ: { name: '灵魂收容所', tagline: '你能听见别人话里的第二层。', kw: ['会听', '洞察', '耗电'], closing: '你能装下很多人的情绪，记得给自己留个出口。' },
+    INFP: { name: '心里小剧场', tagline: '你心里演过一整部剧，只发出了三个字。', kw: ['想很多', '心软', '慢输出'], closing: '你排练了一百遍，其实对方在等的是第一句。' }
+  };
+
+  /* ===== 状态与控件 ===== */
+  const state = { i: 0, answers: [], locked: false, nickname: '', result: null, cardUrl: '' };
+  const $ = id => document.getElementById(id);
+  const screens = { start: $('start'), quiz: $('quiz'), reveal: $('reveal'), result: $('result') };
+
+  function show(name) {
+    Object.values(screens).forEach(el => el.classList.remove('active'));
+    screens[name].classList.add('active');
+  }
+
+  function sizeResultImage() {
+    const scroll = $('resultScroll');
+    if (scroll.clientHeight) scroll.style.setProperty('--result-image-max-height', Math.max(360, scroll.clientHeight - 60) + 'px');
+  }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(sizeResultImage).observe($('resultScroll'));
+  window.addEventListener('resize', sizeResultImage);
+
+  function reset() {
+    state.i = 0;
+    state.answers = [];
+    state.locked = false;
+    state.nickname = '';
+    state.result = null;
+    state.cardUrl = '';
+    $('nicknameInput').value = '';
+  }
+
+  function renderQuestion() {
+    document.activeElement && document.activeElement.blur && document.activeElement.blur();
+    state.locked = false;
+    const total = QUESTIONS.length;
+    const cur = QUESTIONS[state.i];
+    $('qCount').textContent = (state.i + 1) + '/' + total;
+    $('qBar').style.width = ((state.i + 1) / total * 100) + '%';
+    const bar = document.querySelector('.bar');
+    bar.setAttribute('aria-valuenow', String(state.i + 1));
+    bar.setAttribute('aria-valuemax', String(total));
+    $('qTitle').textContent = cur.q;
+    const box = $('qOptions');
+    box.innerHTML = '';
+    cur.options.forEach(function (opt, idx) {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.type = 'button';
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = 'ABCD'[idx];
+      const label = document.createElement('span');
+      label.textContent = opt.t;
+      btn.append(tag, label);
+      btn.addEventListener('click', function () { choose(idx); });
+      box.appendChild(btn);
+    });
+    $('qCard').classList.remove('q-enter');
+    void $('qCard').offsetWidth;
+    $('qCard').classList.add('q-enter');
+  }
+
+  function choose(idx) {
+    if (state.locked) return;
+    state.locked = true;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    state.answers[state.i] = idx;
+    state.answers.length = state.i + 1;
+    $('qOptions').children[idx].classList.add('selected');
+    if (navigator.vibrate) navigator.vibrate(12);
+    setTimeout(function () {
+      state.i++;
+      if (state.i >= QUESTIONS.length) {
+        $('qBar').style.width = '100%';
+        $('qCount').textContent = QUESTIONS.length + '/' + QUESTIONS.length;
+        openNickname();
+      } else {
+        renderQuestion();
+      }
+    }, 260);
+  }
+
+  function returnToLastQuestion() {
+    state.i = QUESTIONS.length - 1;
+    state.locked = false;
+    const selected = $('qOptions').querySelector('.selected');
+    if (selected) selected.classList.remove('selected');
+  }
+
+  /* ===== 计分 ===== */
+  function tieBreak(k) {
+    for (let q = QUESTIONS.length - 1; q >= 0; q--) {
+      const w = QUESTIONS[q].options[state.answers[q]].w[k];
+      if (w !== 0) return w;
+    }
+    return 1;
+  }
+
+  function score() {
+    const sums = [0, 0, 0, 0];
+    state.answers.forEach(function (o, qi) {
+      const w = QUESTIONS[qi].options[o].w;
+      for (let k = 0; k < 4; k++) sums[k] += w[k];
+    });
+    const axes = AXES.map(function (ax, k) {
+      let v = sums[k];
+      if (v === 0) v = tieBreak(k);
+      const win = v > 0 ? ax.a : ax.b;
+      const winLabel = v > 0 ? ax.aLabel : ax.bLabel;
+      const pct = Math.round((10 + Math.abs(sums[k] === 0 ? v : sums[k])) / 20 * 100);
+      return { axis: ax, k: k, sum: sums[k], letter: win, letterLabel: winLabel, pct: pct, side: v > 0 ? 'high' : 'low' };
+    });
+    const code = axes.map(function (x) { return x.letter; }).join('');
+    const type = TYPES[code] || TYPES.ESTJ;
+    return { code: code, type: type, axes: axes };
+  }
+
+  /* ===== 结果卡片（Canvas 绘制） ===== */
+  const FONT = function (size, weight) {
+    return (weight || 400) + ' ' + size + 'px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+  };
+
+  function wrapText(ctx, text, maxWidth) {
+    const lines = [];
+    let line = '';
+    for (const ch of text) {
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = ch;
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function rounded(ctx, x, y, w, h, r) {
+    if (ctx.roundRect) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+  }
+
+  function renderCard(result) {
+    const W = 750, H = 1080;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const accent = result.code[0] === 'E' ? '#E25A2B' : '#2F6F6A';
+    const ink = '#2A1D16';
+    const soft = '#8A7666';
+    const line = '#EAD9C4';
+
+    ctx.fillStyle = '#FEF7EE';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.arc(690, 120, 210, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(70, 1010, 150, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 2;
+    rounded(ctx, 24, 24, W - 48, H - 48, 28);
+    ctx.stroke();
+
+    ctx.fillStyle = soft;
+    ctx.font = FONT(24, 700);
+    ctx.fillText('友情 MBTI · 人格档案', 56, 106);
+
+    ctx.fillStyle = ink;
+    const nickname = '「' + (state.nickname || '匿名朋友') + '」';
+    let nickSize = 44;
+    ctx.font = FONT(nickSize, 800);
+    while (ctx.measureText(nickname).width > 638 && nickSize > 26) {
+      nickSize -= 2;
+      ctx.font = FONT(nickSize, 800);
+    }
+    ctx.fillText(nickname, 56, 196);
+
+    ctx.fillStyle = soft;
+    ctx.font = FONT(24, 500);
+    ctx.fillText('的友情人格档案 · 由本页计分生成', 56, 234);
+
+    ctx.fillStyle = accent;
+    ctx.font = FONT(126, 900);
+    ctx.fillText(result.code, 52, 400);
+
+    ctx.fillStyle = ink;
+    ctx.font = FONT(62, 900);
+    ctx.fillText(result.type.name, 56, 486);
+
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(56, 522);
+    ctx.lineTo(694, 522);
+    ctx.stroke();
+
+    ctx.fillStyle = '#5C4B3E';
+    ctx.font = FONT(28, 600);
+    const tagLines = wrapText(ctx, result.type.tagline, 610).slice(0, 2);
+    tagLines.forEach(function (t, i) { ctx.fillText(t, 56, 578 + i * 44); });
+
+    const barsTop = tagLines.length > 1 ? 686 : 660;
+    result.axes.forEach(function (x, i) {
+      const y = barsTop + i * 64;
+      ctx.fillStyle = '#6B5A4E';
+      ctx.font = FONT(22, 600);
+      ctx.fillText(x.axis.label + ' · ' + x.letterLabel, 56, y);
+
+      const tx = 288, tw = 340, th = 12;
+      ctx.fillStyle = '#F1E3D2';
+      rounded(ctx, tx, y - 12, tw, th, 6);
+      ctx.fill();
+
+      ctx.fillStyle = accent;
+      rounded(ctx, tx, y - 12, Math.max(th, tw * x.pct / 100), th, 6);
+      ctx.fill();
+
+      ctx.fillStyle = ink;
+      ctx.font = FONT(22, 800);
+      ctx.fillText(x.pct + '%', 640, y);
+    });
+
+    ctx.fillStyle = soft;
+    ctx.font = FONT(20, 500);
+    ctx.fillText('四轴得分来自这 10 道题，全部实时算出', 56, 968);
+    ctx.fillText('仅供娱乐 · 非节目官方测试', 56, 1004);
+
+    ctx.fillStyle = accent;
+    ctx.font = FONT(20, 800);
+    ctx.fillText('友情 MBTI', 56, 1046);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  /* ===== 结果正文 ===== */
+  function renderReading(result) {
+    const strong = result.axes.slice().sort(function (p, q) { return q.pct - p.pct; })[0];
+    const weak = result.axes.slice().sort(function (p, q) { return p.pct - q.pct; })[0];
+    const paragraphs = [
+      '你的友情人格是「' + result.type.name + '」（' + result.code + '）——' + result.type.tagline,
+      '四条轴里最突出的是「' + strong.axis.label + '」，' + strong.pct + '% 落在' + strong.letterLabel + '这一侧。' +
+        (strong.side === 'high' ? strong.axis.high : strong.axis.low),
+      '最靠近中线的是「' + weak.axis.label + '」（' + weak.pct + '%）。' + weak.axis.mid,
+      result.type.closing
+    ];
+
+    const evidence = '计分：' + result.axes.map(function (x) {
+      const v = x.sum === 0 ? '±0' : (x.sum > 0 ? '+' + x.sum : String(x.sum));
+      return x.letter + ' ' + v;
+    }).join(' ｜ ') + '（10 道题按四轴各投 ±1 或 0 累加；正取首字母，负取次字母，0 为平局按最近一题）';
+
+    $('resultReading').hidden = false;
+    $('resultReadingEvidence').textContent = evidence;
+    $('resultReadingEvidence').hidden = false;
+    $('resultReadingCopy').replaceChildren.apply($('resultReadingCopy'), paragraphs.map(function (text, index) {
+      const p = document.createElement('p');
+      if (index === 0) {
+        const mark = document.createElement('mark');
+        mark.textContent = text;
+        p.append(mark);
+      } else {
+        p.textContent = text;
+      }
+      return p;
+    }));
+  }
+
+  function finish() {
+    try {
+      const result = score();
+      state.result = result;
+      state.cardUrl = renderCard(result);
+      $('resultImg').src = state.cardUrl;
+      $('resultImg').alt = (state.nickname || '你') + ' 的友情 MBTI：' + result.type.name + '（' + result.code + '）';
+      renderReading(result);
+      show('result');
+      sizeResultImage();
+      $('resultScroll').scrollTop = 0;
+    } catch (e) {
+      show('quiz');
+      state.i = QUESTIONS.length - 1;
+      renderQuestion();
+      openNickname();
+      $('nicknameStatus').textContent = '结果生成失败，请重试';
+    }
+  }
+
+  /* ===== 昵称 ===== */
+  function openNickname() {
+    $('nicknameStatus').textContent = '';
+    state.locked = true;
+    if (!$('nicknameDialog').open) $('nicknameDialog').showModal();
+    $('nicknameTitle').focus({ preventScroll: true });
+  }
+
+  function closeNickname() {
+    $('nicknameDialog').close();
+    returnToLastQuestion();
+  }
+
+  $('nicknameClose').addEventListener('click', closeNickname);
+  $('nicknameDialog').addEventListener('cancel', function (e) { e.preventDefault(); closeNickname(); });
+  $('nicknameInput').addEventListener('input', function () { $('nicknameStatus').textContent = ''; });
+  $('nicknameForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const value = $('nicknameInput').value.trim().replace(/\s+/g, ' ');
+    if (!value) {
+      $('nicknameStatus').textContent = '先写下你的昵称';
+      $('nicknameInput').focus();
+      return;
+    }
+    state.nickname = value;
+    $('nicknameDialog').close();
+    show('reveal');
+    setTimeout(finish, 650);
+  });
+
+  /* ===== 首页轮播 ===== */
+  function buildStartCarousel() {
+    const codes = ['JAIL', 'BILL', 'DUCK', 'BBQ', 'SAVE', 'FISH', 'FACE', 'KING', 'LOOP'];
+    const track = $('figureTrack');
+    track.innerHTML = '';
+    for (let pass = 0; pass < 2; pass++) {
+      codes.forEach(function (code) {
+        const frame = document.createElement('div');
+        frame.className = 'figure-window figure-' + code.toLowerCase();
+        const img = document.createElement('img');
+        img.src = CUTOUTS[code];
+        img.alt = '';
+        img.decoding = 'async';
+        frame.appendChild(img);
+        track.appendChild(frame);
+      });
+    }
+    Promise.all(Array.from(track.querySelectorAll('img')).map(function (img) {
+      return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+    })).then(function () { track.classList.add('ready'); });
+  }
+
+  document.querySelectorAll('[data-cutout]').forEach(function (img) { img.src = CUTOUTS[img.dataset.cutout]; });
+  buildStartCarousel();
+
+  function startQuiz() {
+    reset();
+    show('quiz');
+    renderQuestion();
+  }
+  $('btnStart').addEventListener('click', startQuiz);
+  $('btnRetry').addEventListener('click', startQuiz);
+  $('btnBack').addEventListener('click', function () {
+    if (state.locked) return;
+    if (state.i === 0) { show('start'); return; }
+    state.i--;
+    renderQuestion();
+  });
+
+  /* ===== 保存 / 分享 ===== */
+  function openAssetDialog(mode, src) {
+    const isSave = mode === 'save';
+    $('assetDialogTitle').textContent = isSave ? '保存测试结果' : '分享卡片';
+    $('assetPreview').src = src;
+    $('assetPreview').alt = isSave ? '带署名的测试结果卡片' : '友情 MBTI 分享卡片';
+    $('assetTip').textContent = isSave ? '长按图片可保存，或点击下方按钮下载。' : '卡片尺寸 750 × 1080。';
+    $('assetAction').textContent = isSave ? '保存图片' : '邀请好友来测';
+    $('assetDialog').dataset.mode = mode;
+    $('assetDialog').hidden = false;
+  }
+
+  function downloadImage(src, name) {
+    const a = document.createElement('a');
+    a.href = src;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  $('btnSave').addEventListener('click', function () {
+    if (!state.cardUrl) return;
+    openAssetDialog('save', state.cardUrl);
+  });
+
+  function closeInviteDialog() {
+    $('inviteDialog').hidden = true;
+    $('btnShare').focus();
+  }
+  $('btnShare').addEventListener('click', function () {
+    $('inviteDialog').hidden = false;
+    $('inviteConfirm').focus();
+  });
+  $('inviteClose').addEventListener('click', closeInviteDialog);
+  $('inviteLater').addEventListener('click', closeInviteDialog);
+  $('inviteDialog').addEventListener('click', function (e) {
+    if (e.target === $('inviteDialog')) closeInviteDialog();
+  });
+  $('inviteConfirm').addEventListener('click', async function () {
+    closeInviteDialog();
+    if (/MicroMessenger/i.test(navigator.userAgent)) return;
+    const url = location.origin + location.pathname;
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, url: url }); return; }
+      await navigator.clipboard.writeText(url);
+      toast('测试链接已复制，发给好友一起测');
+    } catch (e) {
+      if (e.name !== 'AbortError') toast('请复制浏览器地址分享给好友');
+    }
+  });
+
+  $('assetClose').addEventListener('click', function () { $('assetDialog').hidden = true; });
+  $('assetDialog').addEventListener('click', function (e) {
+    if (e.target === $('assetDialog')) $('assetDialog').hidden = true;
+  });
+  $('assetAction').addEventListener('click', function () {
+    const mode = $('assetDialog').dataset.mode;
+    if (mode === 'save') {
+      downloadImage($('assetPreview').src, '友情MBTI-' + (state.result ? state.result.type.name : '结果') + '.png');
+      toast('已保存到下载目录');
+      return;
+    }
+    $('assetDialog').hidden = true;
+  });
+
+  function toast(message) {
+    const old = document.querySelector('.toast');
+    if (old) old.remove();
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = message;
+    $('app').appendChild(el);
+    setTimeout(function () { el.remove(); }, 2400);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!$('inviteDialog').hidden && e.key === 'Escape') { closeInviteDialog(); return; }
+    if (!$('assetDialog').hidden && e.key === 'Escape') { $('assetDialog').hidden = true; return; }
+    if (!screens.quiz.classList.contains('active') || state.locked) return;
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { $('btnBack').click(); return; }
+    const n = Number(e.key);
+    if (n >= 1 && n <= 4) choose(n - 1);
+  });
+})();
+
+        </script>
+    </body>
+</html>
